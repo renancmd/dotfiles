@@ -3,7 +3,7 @@ return {
 		"saghen/blink.cmp",
 		dependencies = "rafamadriz/friendly-snippets",
 
-		version = "v0.*",
+		version = "1.*",
 
 		opts = {
 			keymap = { preset = "default", ["<CR>"] = { "select_and_accept", "fallback" } },
@@ -13,7 +13,6 @@ return {
 			},
 
 			appearance = {
-				use_nvim_cmp_as_default = true,
 				nerd_font_variant = "mono",
 			},
 

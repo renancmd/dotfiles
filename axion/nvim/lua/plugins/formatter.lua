@@ -3,7 +3,7 @@ return {
   opts = {
     formatters_by_ft = {
 
-    python = { "ruff_format", "black" },
+    python = { "ruff_format", "black", stop_after_first = true },
 
     javascript = { "prettier" },
     typescript = { "prettier" },

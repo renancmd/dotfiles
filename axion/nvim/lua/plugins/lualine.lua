@@ -4,7 +4,7 @@ local default = {
 	config = function()
 		require("lualine").setup({
 			options = {
-				theme = 'dracula'
+				theme = 'catppuccin-nvim'
 			}
 		})
 	end

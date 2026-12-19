@@ -8,6 +8,8 @@ Item {
 
     VolumeService { id: volService }
 
+    signal clicked()
+
     Row {
         id: contentRow
         anchors.centerIn: parent
@@ -30,8 +32,8 @@ Item {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
         cursorShape: Qt.PointingHandCursor
-        // Clique esquerdo alterna mudo; a roda do mouse ajusta o volume
-        onClicked: volService.toggleMute()
+        // Clique esquerdo abre o menu de som; a roda do mouse ajusta o volume
+        onClicked: volRoot.clicked()
         onWheel: wheel => {
             if (wheel.angleDelta.y > 0) {
                 volService.increase();

@@ -43,6 +43,8 @@ Rectangle {
   }
 
   property int activeSection: 0
+  property string wallpaperOutput: ""   // "" = all monitors
+  property string themeOutput: Quickshell.screens.find(s => s.model.includes("VG27AQ"))?.name ?? ""  // monitor with the bar; pywal recolors from its wallpaper
 
   ColumnLayout {
     anchors.fill: parent
@@ -246,10 +248,37 @@ Rectangle {
       }
 
       // --- TAB 1: WALLPAPERS ---
-      GridView {
-	id: wallpaperGrid
+      ColumnLayout {
 	anchors.fill: parent
 	visible: launcherRoot.activeSection === 1
+	spacing: 8
+
+	// Monitor selector ("" = all monitors)
+	Flow {
+	  Layout.fillWidth: true
+	  spacing: 6
+
+	  MonitorChip {
+	    label: "󰍺  All"
+	    isActive: launcherRoot.wallpaperOutput === ""
+	    onClicked: launcherRoot.wallpaperOutput = ""
+	  }
+
+	  Repeater {
+	    model: Quickshell.screens
+	    MonitorChip {
+	      required property var modelData
+	      label: "󰍹  " + (modelData.model ? modelData.model + " · " : "") + modelData.name
+	      isActive: launcherRoot.wallpaperOutput === modelData.name
+	      onClicked: launcherRoot.wallpaperOutput = modelData.name
+	    }
+	  }
+	}
+
+      GridView {
+	id: wallpaperGrid
+	Layout.fillWidth: true
+	Layout.fillHeight: true
 	clip: true
 
 	cellWidth: width / 3
@@ -292,13 +321,20 @@ Rectangle {
 	      cursorShape: Qt.PointingHandCursor
 	      onClicked: {
 		let wallPath = String(filePath);
-		let cmd = "sh -c 'awww img \"" + wallPath + "\" --transition-type grow --transition-pos 0.5,0.5 --transition-duration 1 && wal -i \"" + wallPath + "\" -n -q && qs ipc call theme reload'";
+		let out = launcherRoot.wallpaperOutput;
+		let outArg = out === "" ? "" : " -o \"" + out + "\"";
+		let cmd = "sh -c 'awww img \"" + wallPath + "\"" + outArg + " --transition-type grow --transition-pos 0.5,0.5 --transition-duration 1";
+		// Recolor the theme only when the wallpaper changes on the bar's monitor
+		if (out === "" || out === launcherRoot.themeOutput)
+		  cmd += " && wal -i \"" + wallPath + "\" -n -q && qs ipc call theme reload";
+		cmd += "'";
 		Hyprland.dispatch("exec " + cmd);
 		launcherRoot.closeRequested();
 	      }
 	    }
 	  }
 	}
+      }
       }
     }
   }

@@ -5,7 +5,7 @@ local map = vim.keymap.set
 
 -- Moves
 map({ "n", "v" }, "<leader>1", "0", { desc = "Go to the beggining of the line" })
-map({ "n", "v" }, "<leader>2", "$l", { desc = "Go to the ending of the line" })
+map({ "n", "v" }, "<leader>2", "$", { desc = "Go to the ending of the line" })
 map({ "n", "v" }, "<leader>3", "gg", { desc = "Go to the first line" })
 map({ "n", "v" }, "<leader>4", "G", { desc = "Go to the last line" })
 
@@ -19,7 +19,7 @@ map("n", "<leader>q", "<cmd>qa<cr><esc>", { desc = "Exit of neovim" })
 -- File content
 map("n", "<leader>h", "<cmd>noh<cr>", { desc = "Clean highlight search" })
 map("n", "<leader>ciq", 'ci"', { desc = "Clear the current double quotes" })
-map("n", "<leader>ciq", "ci'", { desc = "Clear the current quotes" })
+map("n", "<leader>cis", "ci'", { desc = "Clear the current single quotes" })
 
 map("n", "<leader>ya", ":%y+<CR>", { desc = "Copy all file content to the clipboard" })
 map("n", "<leader>yl", '"+yy', { desc = "Copy the current line to the clipboard" })
@@ -66,6 +66,3 @@ map('n', '<A-8>', '<Cmd>BufferGoto 8<CR>')
 map('n', '<A-9>', '<Cmd>BufferGoto 9<CR>')
 map('n', '<A-0>', '<Cmd>BufferLast<CR>')
 
-
--- Formatter
-map('n', '<leader>f', vim.lsp.buf.format, { desc = "Formatar arquivo com LSP" })

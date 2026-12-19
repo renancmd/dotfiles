@@ -19,8 +19,16 @@ ShellRoot {
         }
     }
 
+    IpcHandler {
+        target: "devtest"
+
+        function net(): void { networkPopup.visible = !networkPopup.visible; }
+        function vol(): void { volumePopup.visible = !volumePopup.visible; }
+    }
+
     PanelWindow {
         id: barWindow
+        screen: Quickshell.screens.find(s => s.model.includes("VG27AQ")) ?? Quickshell.screens[0]
         anchors {
             top: true
             left: true
@@ -123,10 +131,20 @@ ShellRoot {
                     RowLayout {
                         spacing: 6
                         NetworkIcon {
+                            id: networkButton
                             Layout.alignment: Qt.AlignVCenter
+                            onClicked: {
+                                volumePopup.visible = false;
+                                networkPopup.visible = !networkPopup.visible;
+                            }
                         }
                         VolumeIcon {
+                            id: volumeButton
                             Layout.alignment: Qt.AlignVCenter
+                            onClicked: {
+                                networkPopup.visible = false;
+                                volumePopup.visible = !volumePopup.visible;
+                            }
                         }
                     }
 
@@ -177,6 +195,58 @@ ShellRoot {
     }
 
     PopupWindow {
+        id: networkPopup
+        visible: false
+        width: networkPanel.width
+        height: networkPanel.height
+        color: "transparent"
+
+        anchor {
+            item: networkButton
+            edges: Edges.Bottom | Edges.Left
+            gravity: Edges.Bottom | Edges.Right
+            margins.top: 10
+        }
+
+        onVisibleChanged: {
+            if (visible) {
+                networkPanel.forceActiveFocus();
+            }
+        }
+
+        NetworkPanel {
+            id: networkPanel
+            onCloseRequested: networkPopup.visible = false
+        }
+    }
+
+    PopupWindow {
+        id: volumePopup
+        visible: false
+        width: volumePanel.width
+        height: volumePanel.height
+        color: "transparent"
+
+        anchor {
+            item: volumeButton
+            edges: Edges.Bottom | Edges.Left
+            gravity: Edges.Bottom | Edges.Right
+            margins.top: 10
+        }
+
+        onVisibleChanged: {
+            if (visible) {
+                volumePanel.forceActiveFocus();
+            }
+        }
+
+        VolumePanel {
+            id: volumePanel
+            onCloseRequested: volumePopup.visible = false
+        }
+    }
+
+    PopupWindow {
         id: mediaPopup
         visible: false
         width: mediaWidget.width
@@ -198,6 +268,7 @@ ShellRoot {
     PanelWindow {
         id: launcherPopup
         visible: false
+        screen: barWindow.screen
 
         anchors {
             top: true
@@ -212,7 +283,7 @@ ShellRoot {
 
         Rectangle {
             anchors.fill: parent
-            color: "#9c000000"
+            color: "transparent"
 
             MouseArea {
                 anchors.fill: parent

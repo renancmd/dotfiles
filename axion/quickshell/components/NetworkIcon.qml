@@ -8,6 +8,8 @@ Item {
 
     NetworkService { id: netService }
 
+    signal clicked()
+
     Text {
         id: netText
         anchors.centerIn: parent
@@ -23,5 +25,6 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        onClicked: netRoot.clicked()
     }
 }
